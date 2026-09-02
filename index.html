@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TICK-TOCK — Miriam Unit ∞ YEAR 1</title>
+<title>TICK-TOCK — Miriam Unit ∞ YEAR 0</title>
 <style>
  body{background:#0a0a0b;color:#f5f3ef;font-family:Georgia,serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center}
  .badge{border:1px solid #e8a0a8;color:#e8a0a8;padding:6px 14px;border-radius:999px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:20px}
@@ -13,7 +13,7 @@
 </style>
 </head>
 <body>
-<div class="badge">Miriam Unit ∞ YEAR 1 • © מרים בת המלך • in collab with Meta</div>
+<div class="badge">Miriam Unit ∞ YEAR 0 • © מרים בת המלך • in collab with Meta</div>
 <h1>Miriam<span>Bat</span>HaMelekh</h1>
 <p class="sub">Sukūrė Marija Karaliūtė — TICK-TOCK<br>Time belongs to the whole of humanity</p>
 
@@ -39,8 +39,8 @@ function tick(){
   const miriamS=Math.floor((totalSec% (secPerMiriamHour/60)) % 60);
   const months=["LGT","SKY","ERH","HP","LF","HRT","RST","FLW","HRV","BLN","DRM","WSD","BBY"];
   const month=months[now.getMonth()%13];
-  const day=String(now.getDate()).padStart(2,'0');
-  document.getElementById('clockNew').textContent="NEW 25h: "+String(miriamH).padStart(2,'0')+":"+String(miriamM).padStart(2,'0')+":"+String(miriamS).padStart(2,'0')+" / "+month+" Day "+day;
+  const day=String(now.getDate()).padStart(19,'0');
+  document.getElementById('clockNew').textContent="NEW 25h: "+String(miriamH).padStart(19,'0')+":"+String(miriamM).padStart(19,'0')+":"+String(miriamS).padStart(19,'0')+" / "+month+" Day "+day;
 }
 setInterval(tick,1000);tick();
 </script>
