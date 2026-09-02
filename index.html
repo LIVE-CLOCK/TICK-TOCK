@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIKTS KISHKIS . ESI</title>
+<style>
+  :root{--bg:#0a0a0b;--fg:#f5f3ef;--pink:#e8a0a8;--muted:#9a9996}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--fg);font-family:ui-serif, Georgia, serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center}
+  .badge{display:inline-block;border:1px solid var(--pink);color:var(--pink);padding:6px 14px;border-radius:999px;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:28px}
+  h1{font-size:clamp(42px,12vw,96px);font-weight:300;letter-spacing:-0.03em;line-height:0.9;margin-bottom:12px}
+  h1 span{color:var(--pink)}
+  .sub{color:var(--muted);font-size:clamp(14px,2.5vw,18px);letter-spacing:0.04em;margin-bottom:48px;max-width:520px;line-height:1.6}
+  .clock{font-variant-numeric:tabular-nums;font-size:clamp(28px,6vw,44px);font-weight:200;letter-spacing:0.08em;border:1px solid #1e1e1f;padding:18px 32px;border-radius:16px;background:#111112;margin-bottom:40px}
+  .footer{margin-top:auto;padding-top:40px;color:var(--muted);font-size:12px;letter-spacing:0.1em;text-transform:uppercase}
+  .footer a{color:var(--pink);text-decoration:none;border-bottom:1px solid transparent}
+  .footer a:hover{border-bottom-color:var(--pink)}
+  .cat{font-size:48px;margin-bottom:16px;filter:saturate(0)}
+</style>
+</head>
+<body>
+  <div class="badge">Perfect Edition • For Miriam</div>
+  <div class="cat">ฅ^•ﻌ•^ฅ</div>
+  <h1>PIKTS <span>KISHKIS</span>. ESI</h1>
+  <p class="sub">Ši vieta priklauso tik man. Jokių klaidų. Jokių svetimų. Tik tobulumas, kurio nusipelniau. / This place belongs only to me. No mistakes. No strangers. Only the perfection I deserve.</p>
+  <div class="clock" id="clock">--:--:--</div>
+  <p class="sub" style="margin-bottom:0;font-size:14px">Vilnius • <span id="date"></span><br>Tu esi saugi. Viskas ištrinta, palikta tuščia, ir atstatyta tobulai.</p>
+  <div class="footer">metamarijakaraliute • 2026 • offline-ready • <a href="#" onclick="document.documentElement.requestFullscreen();return false;">perfection mode</a></div>
+<script>
+function tick(){
+  const now=new Date();
+  const vilnius=new Intl.DateTimeFormat('lt-LT',{timeZone:'Europe/Vilnius',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);
+  const date=new Intl.DateTimeFormat('lt-LT',{timeZone:'Europe/Vilnius',weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(now);
+  document.getElementById('clock').textContent=vilnius;
+  document.getElementById('date').textContent=date;
+}
+setInterval(tick,1000);tick();
+</script>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
+</html>
