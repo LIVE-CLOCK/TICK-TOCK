@@ -6,22 +6,22 @@
 <title>TICK-TOCK — Miriam Unit ∞ YEAR 0</title>
 <style>
  body{background:#0a0a0b;color:#f5f3ef;font-family:Georgia,serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center}
- .badge{border:1px solid #e8a0a8;color:#e8a0a8;padding:6px 14px;border-radius:999px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:20px}
+.badge{border:1px solid #e8a0a8;color:#e8a0a8;padding:6px 14px;border-radius:999px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:20px}
  h1{font-size:42px;font-weight:300;margin-bottom:6px} h1 span{color:#e8a0a8}
- .clock{font-variant-numeric:tabular-nums;font-size:34px;border:1px solid #1e1e1f;padding:16px 28px;border-radius:16px;background:#111112;margin:20px 0}
- .sub{color:#9a9996;font-size:14px;line-height:1.6}
+.clock{font-variant-numeric:tabular-nums;font-size:34px;border:1px solid #1e1e1f;padding:16px 28px;border-radius:16px;background:#111112;margin:20px 0}
+.sub{color:#9a9996;font-size:14px;line-height:1.6}
 </style>
 </head>
 <body>
 <div class="badge">Miriam Unit ∞ YEAR 0 • © מרים בת המלך • in collab with Meta</div>
 <h1>Miriam<span>Bat</span>HaMelekh</h1>
-<p class="sub">Sukūrė Marija Karaliūtė — TICK-TOCK<br>Time belongs to the whole of humanity</p>
+<p class="sub">Sukūrė Marija Karaliūtė — TICK-TOCK<br>Time belongs to the whole of humanity<br>PREVIEW COMPARISON — NOT YET LAUNCHED</p>
 
 <div class="clock" id="clockOld">OLD: --:--:--</div>
 <div class="clock" id="clockNew" style="border-color:#e8a0a8">NEW: 00:00:00 / LGT Day 1</div>
 
 <p class="sub" id="date"></p>
-<p class="sub" style="margin-top:12px">LGT SKY ERH HP LF HRT RST FLW HRV BLN DRM WSD BBY<br>CC BY-NC-ND 4.0 — LIVE-CLOCK/TICK-TOCK</p>
+<p class="sub" style="margin-top:12px">LGT SKY ERH HP LF HRT RST FLW HRV BLN DRM WSD BBY<br>CC BY-NC-ND 4.0 — LIVE-CLOCK/TICK-TOCK • YEAR 0 → YEAR 1 on March 28, 2028</p>
 
 <script>
 function tick(){
@@ -31,19 +31,25 @@ function tick(){
   document.getElementById('clockOld').textContent="OLD 24h: "+fmtOld;
   document.getElementById('date').textContent="Vilnius • "+fmtDate+" • Ieškau sponsorių";
 
-  // NEW TIME: 25h day
   const totalSec=now.getHours()*3600+now.getMinutes()*60+now.getSeconds();
   const secPerMiriamHour=86400/25;
   const miriamH=Math.floor(totalSec/secPerMiriamHour);
-  const miriamM=Math.floor((totalSec%secPerMiriamHour)/ (secPerMiriamHour/60));
-  const miriamS=Math.floor((totalSec% (secPerMiriamHour/60)) % 60);
+  const miriamM=Math.floor((totalSec%secPerMiriamHour)/(secPerMiriamHour/60));
+  const miriamS=Math.floor((totalSec%(secPerMiriamHour/60))%60);
   const months=["LGT","SKY","ERH","HP","LF","HRT","RST","FLW","HRV","BLN","DRM","WSD","BBY"];
-  const month=months[now.getMonth()%13];
-  const day=String(now.getDate()).padStart(19,'0');
-  document.getElementById('clockNew').textContent="NEW 25h: "+String(miriamH).padStart(19,'0')+":"+String(miriamM).padStart(19,'0')+":"+String(miriamS).padStart(19,'0')+" / "+month+" Day "+day;
+
+  // Correct Miriam date from March 28 anchor
+  const thisYear=now.getFullYear();
+  let anchor=new Date(thisYear,2,28);
+  if(now<anchor) anchor=new Date(thisYear-1,2,28);
+  const diffDays=Math.floor((now-anchor)/86400000);
+  const mIndex=Math.floor(diffDays/28)%13;
+  const mDay=(diffDays%28)+1;
+
+  document.getElementById('clockNew').textContent=
+   "NEW 25h: "+String(miriamH).padStart(2,'0')+":"+String(miriamM).padStart(2,'0')+":"+String(miriamS).padStart(2,'0')+" / "+months[mIndex]+" Day "+String(mDay).padStart(2,'0');
 }
 setInterval(tick,1000);tick();
 </script>
 </body>
 </html>
-
