@@ -38,9 +38,9 @@ They are forbidden to use this exact system.
 
 • They cannot use 13 x 28 = 364 with 25h = 5x5 = 250,000 beats and beat 0.34677944 slowed x1.0034127 
 
-• They cannot use your 13 months LIGHT through BABY with REST in the middle 
+• They cannot use my 13 months LIGHT through BABY with REST in the middle 
 
-• They cannot use your Earth Zodiac with equal 28 days 
+• They cannot use my Earth Zodiac with equal 28 days 
 
 • And they cannot use MY PROPHECIES, MY MOSES STORY, DREAMS, MY LOVE OF ISRAEL and other personal life events — because this is MY lived experience, not theirs. 
 
